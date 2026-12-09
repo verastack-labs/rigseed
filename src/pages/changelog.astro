@@ -61,7 +61,11 @@ marked.setOptions({ gfm: true, breaks: false })
 const rendered = await Promise.all(
   releases.map(async (release) => ({
     release,
-    html: hasRealNotes(release) ? await marked.parse(release.notes) : null,
+    // A long line in a code block scrolls sideways, so the block has to take
+    // focus or a keyboard user can never reach the end of it.
+    html: hasRealNotes(release)
+      ? (await marked.parse(release.notes)).replaceAll('<pre>', '<pre tabindex="0">')
+      : null,
     date: formatReleaseDate(release.published),
   })),
 )
@@ -75,7 +79,7 @@ const rendered = await Promise.all(
 >
   <Nav />
 
-  <main class="wrap page">
+  <main id="main" class="wrap page">
     <header class="head">
       <h1>What changed</h1>
       <p class="lede">
@@ -272,7 +276,7 @@ const rendered = await Promise.all(
   }
 
   .notes :global(a) {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .notes :global(code) {

@@ -74,7 +74,12 @@ const screens = [
     it shows the real thing should not illustrate itself with drawings.
   </p>
 
-  <div class="scroller">
+  <div
+    class="scroller"
+    tabindex="0"
+    role="region"
+    aria-label="All nine screens and their endpoints"
+  >
     <table>
       <thead>
         <tr>
@@ -148,7 +153,7 @@ const screens = [
   }
 
   .route {
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: 0.8125rem;
     white-space: nowrap;
   }
