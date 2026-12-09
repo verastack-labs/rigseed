@@ -91,8 +91,15 @@ p {
   text-wrap: pretty;
 }
 
+/* Text in the accent goes through --accent-text, the accent pulled toward the
+   body text. The bare accent is tuned for fills and rings, and as small text
+   it fell under 4.5:1 for some of the eight accents, mostly in light mode. */
+:root {
+  --accent-text: color-mix(in srgb, var(--accent) 58%, var(--text));
+}
+
 a {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
   text-underline-offset: 3px;
 }
@@ -311,4 +318,23 @@ section {
   [data-spot]::before {
     transition: none;
   }
+}
+
+/* Skip link: off screen until it takes focus, then the first thing on the page. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--accent-on);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
 }
