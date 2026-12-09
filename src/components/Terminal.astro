@@ -349,7 +349,7 @@ const platforms: { key: string; label: string; lines: Line[] }[] = [
   }
 
   .prompt {
-    color: var(--accent);
+    color: var(--accent-text);
     padding-right: 0.55em;
     user-select: none;
   }
@@ -366,8 +366,10 @@ const platforms: { key: string; label: string; lines: Line[] }[] = [
     color: var(--ok);
   }
 
+  /* The terminal sits on the sidebar tone, a step darker than the page in
+     light mode, where the dimmest grey fell to 4.1:1. */
   .line.note {
-    color: var(--text-dimmer);
+    color: color-mix(in srgb, var(--text-dimmer) 60%, var(--text-dim));
   }
 
   /*
