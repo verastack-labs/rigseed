@@ -92,6 +92,13 @@
   --accent-on: #ffffff;
   --shadow-color: rgb(16 28 48 / 0.16);
 
+  /* The dark theme's status trio is bright for a near-black ground and fell to
+     1.6:1 as text on this one (the terminal's "OK" line). Darkened to clear
+     4.5:1 on the light surfaces. */
+  --ok: #256a3b;
+  --warn: #8a6212;
+  --danger: #b23b25;
+
   --tint-bg: 8%;
   --tint-sidebar: 11%;
   --tint-surface: 3%;

@@ -212,19 +212,18 @@ work to be thrown away.
   difference a reader saw would be that rather than the design. The stock capture is a real
   client on a throwaway profile with its version visible, never a mock and never retouched.
 
+## Accessibility
+
+Small text never uses a raw accent or status colour. It uses `--accent-text` (`base.css`), the
+accent mixed toward `--text`, which clears 4.5:1 in all eight accents and both modes without
+redefining the accents themselves; the status trio has darker light-mode values for the same
+reason. Every page has a `<main id="main">` and a skip link to it, scrolling boxes take focus so
+the keyboard can scroll them, and inactive steps in the screen tour stay above 4.5:1 and drop the
+fade entirely under reduced motion. Checked with axe-core (WCAG 2.2 A and AA) on every page at
+1280 and 375 px, plus a contrast sweep of every accent in both modes: zero violations.
+
 ## What is not here yet
 
-- **Accent text on a light ground does not reach 4.5:1 in every hue.** Measured across all
-  eight accents on all three pages, the small text that is coloured with the accent itself
-  (the node sublabels in the pipeline, the torrent names and speeds in the sample card, the
-  inline link on the Download page) lands between 3.3:1 and 4.4:1 in light mode on the warmer
-  hues. Amber and mustard are the worst; dustblue, the default, passes. It is a real failure
-  against the normal-text bar and it is recorded here rather than fixed, because the only fix
-  is to re-value the accent ramp, and `site-theme.css` exists on the standing rule that the
-  site changes the base neutrals and never the accents: those are qBittorrent's real palette,
-  the theming section says so, and quietly darkening them for the site would be a lie in a
-  place nobody would think to check. Fixing it properly means either a separate on-light text
-  variant of each accent or not colouring small text with the accent at all.
 - Two findings from the finish review stay open by decision rather than by oversight: the hero
   still prints its endpoint line, and the Download page is still built on cards rather than
   hairlines. Both are argued for above; neither is an accident.

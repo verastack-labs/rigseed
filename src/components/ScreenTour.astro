@@ -265,8 +265,11 @@ const steps = [
     /* Inactive copy recedes rather than disappearing. It is still readable if
        you look at it, which matters: this is the page's actual content, not a
        progressive-reveal effect. */
+    /* 0.92 rather than 0.5: at half opacity the dim copy fell to 3.3:1, below
+       the 4.5:1 that body text needs, so "still readable" was not true. The
+       light theme is the tighter of the two and sets the number. */
     .step {
-      opacity: 0.5;
+      opacity: 0.92;
       transition: opacity var(--t-slow) ease;
       border-bottom: 0;
       /* Each step gets most of a viewport so the frame has something to hold
@@ -283,6 +286,12 @@ const steps = [
     .layer,
     .step {
       transition: none;
+    }
+
+    /* Nothing recedes when the page is not allowed to move: every step is at
+       full strength and the frame simply swaps. */
+    .step {
+      opacity: 1;
     }
   }
 </style>

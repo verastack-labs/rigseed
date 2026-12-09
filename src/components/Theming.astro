@@ -686,7 +686,7 @@ const accents = [
   }
 
   .name {
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: 0.875rem;
     font-weight: 500;
     overflow: hidden;
@@ -756,11 +756,14 @@ const accents = [
   }
 
   .down {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
+  /* The sample rows sit on the raised surface, where the bare second accent
+     fell to 3.8:1 and the dimmest grey to 4.1:1. Each is pulled toward the
+     body text just far enough to clear 4.5:1 under every accent and mode. */
   .up {
-    color: var(--accent2);
+    color: color-mix(in srgb, var(--accent2) 72%, var(--text));
   }
 
   .pct {
@@ -770,6 +773,6 @@ const accents = [
 
   .dim,
   .dim span {
-    color: var(--text-dimmer);
+    color: color-mix(in srgb, var(--text-dimmer) 70%, var(--text-dim));
   }
 </style>

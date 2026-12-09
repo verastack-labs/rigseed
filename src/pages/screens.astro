@@ -18,12 +18,14 @@ const version = VERSION
   releaseUrl="https://github.com/verastack-labs/rigseed-app/releases/latest"
 >
   <Nav />
-  <PageHead
-    title="Nine screens, drawn before they were built."
-    lede="Every one states the endpoints it exercises in a small mono line. That is deliberate: it doubles as documentation, and a screen that cannot name its endpoint usually does not know what it is doing."
-  />
-  <ScreenTour />
-  <ScreenIndex />
-  <Close version={`v${version}`} />
+  <main id="main">
+    <PageHead
+      title="Nine screens, drawn before they were built."
+      lede="Every one states the endpoints it exercises in a small mono line. That is deliberate: it doubles as documentation, and a screen that cannot name its endpoint usually does not know what it is doing."
+    />
+    <ScreenTour />
+    <ScreenIndex />
+    <Close version={`v${version}`} />
+  </main>
   <Footer />
 </Base>
